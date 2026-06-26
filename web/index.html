@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iFin 高频序列指标</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>iFin 高频序列指标</h1>
+        <p>输入股票名称或代码后，后端拉取 iFin 高频序列；页面按真实返回值展示表格和走势图。</p>
+      </div>
+      <div id="modeBadge" class="badge">检测中</div>
+    </header>
+
+    <main class="layout">
+      <form id="analysisForm" class="control-panel" aria-label="filters">
+        <div id="openModeNotice" class="notice" hidden></div>
+        <label>
+          交易日期
+          <input id="dateInput" type="date" value="2026-06-26" />
+        </label>
+        <label>
+          股票代码或名称
+          <input id="symbolsInput" type="text" placeholder="例如 600519, 贵州茅台, 宁德时代" />
+        </label>
+        <button id="runButton" type="submit">获取高频序列</button>
+        <div id="debugStatus" class="debug-status">前端脚本加载中</div>
+      </form>
+
+      <section class="summary-grid" aria-label="summary">
+        <div class="metric">
+          <span>股票数</span>
+          <strong id="countMetric">-</strong>
+        </div>
+        <div class="metric buy">
+          <span>指标列数</span>
+          <strong id="fieldMetric">-</strong>
+        </div>
+        <div class="metric sell">
+          <span>未返回字段</span>
+          <strong id="missingMetric">-</strong>
+        </div>
+        <div class="metric">
+          <span>交易日</span>
+          <strong id="dateMetric">-</strong>
+        </div>
+        <div class="metric">
+          <span>最后刷新</span>
+          <strong id="refreshMetric">-</strong>
+        </div>
+      </section>
+
+      <section class="table-section" aria-label="signals">
+        <div class="section-title">
+          <h2>高频序列指标列表</h2>
+          <span id="statusText">等待获取</span>
+        </div>
+        <div id="queryContext" class="query-context" hidden></div>
+        <div id="chartGrid" class="chart-grid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="tableHead"></tr>
+            </thead>
+            <tbody id="signalsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js?v=20260626-20"></script>
+  </body>
+</html>
